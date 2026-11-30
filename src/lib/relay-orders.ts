@@ -276,10 +276,14 @@ async function settleMarketplaceOrder(
           sender: relayer.address.toLowerCase(),
           nonce,
           raw: candidate,
+          deadline: Number(state.deadline),
         },
       );
       raw = reservation?.signed_tx;
-      if (!raw) return;
+      if (!raw)
+        throw new Error(
+          "Relay transaction number is reserved by another active order.",
+        );
     }
     const signed = Transaction.from(raw);
     const call = escrow.interface.parseTransaction({
@@ -501,7 +505,18 @@ export async function pollRelay(key: string) {
   const rows = await relay.call<JobRow[]>("queue");
   // Reconcile a staged submission on each poll, even if its last response was lost.
   const staged = rows.find((row) => row.proof);
-  if (staged) await settle(relay, staged).catch(() => {});
+  if (staged)
+    await settle(relay, staged).catch((error: unknown) => {
+      // Never log RPC error objects: they can contain signed transactions or credentials.
+      const code =
+        error && typeof error === "object" && "code" in error
+          ? String(error.code)
+          : "SETTLEMENT_FAILED";
+      console.error("[relay-settlement] retry required", {
+        caseId: staged.id,
+        code: /^[A-Z0-9_]{1,40}$/.test(code) ? code : "SETTLEMENT_FAILED",
+      });
+    });
   const candidates = rows.filter((row) => !row.proof);
   if (!candidates.length) return {};
   return onChain(relay, async (rpc, escrow) => {
