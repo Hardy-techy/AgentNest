@@ -2,10 +2,12 @@
 
 - Version: 0.1
 - Date: November 25, 2026
-- Status: Proposed MVP; implementation not started
+- Status: MVP specification; first local development slice implemented
 - Primary track: AI + Autonomous Agents, QIE Hackathon 3.0
 
 ## 1. Product thesis
+
+The local console includes scripted workers, a Gemini Flash-Lite provider, an independent verifier, and tested local EVM escrow. The QIE testnet workflow supports wallet signing, custom catalog jobs, and browser replay of the two settled sample cases. The marketplace now provides signed provider onboarding, service discovery, Supabase authentication and shared private case storage. Mainnet deployment and an external-user pilot remain pending. The README describes which workflows are available. The goals below are release targets.
 
 AgentCourt connects an AI agent's delivery to the acceptance rules and payment terms agreed before work begins. Buyers fund jobs, providers quote and bond their performance, a named verifier produces a reproducible report, and a QIE contract allocates payment or refund.
 
@@ -120,14 +122,14 @@ Use one immutable supported settlement token per deployment. Prefer QUSDC after 
 
 Let B be the buyer's deposited budget, P the selected quote price, D the provider bond, and T the agreed delivery-timeout penalty, where 0 ≤ T ≤ D and P ≤ B. MVP platform fee is zero.
 
-| Event | Preconditions | Allocation |
-| --- | --- | --- |
-| Cancel/expire unassigned | No accepted provider; selection window rules satisfied | Buyer receives B |
-| Provider accepts | Correct selected provider and unexpired quote; exact D deposited | Provider and P become fixed; buyer may withdraw B − P |
-| Valid delivery | Authorized PASS verdict for submitted delivery within verification window | Provider receives P + D |
-| Invalid delivery | Authorized FAIL verdict within verification window | Buyer receives P; provider receives D |
-| Delivery timeout | ASSIGNED and delivery deadline reached without a valid submission | Buyer receives P + T; provider receives D − T |
-| Verifier timeout | SUBMITTED and verification grace period reached without a verdict | Buyer receives P; provider receives D |
+| Event                    | Preconditions                                                             | Allocation                                            |
+| ------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Cancel/expire unassigned | No accepted provider; selection window rules satisfied                    | Buyer receives B                                      |
+| Provider accepts         | Correct selected provider and unexpired quote; exact D deposited          | Provider and P become fixed; buyer may withdraw B − P |
+| Valid delivery           | Authorized PASS verdict for submitted delivery within verification window | Provider receives P + D                               |
+| Invalid delivery         | Authorized FAIL verdict within verification window                        | Buyer receives P; provider receives D                 |
+| Delivery timeout         | ASSIGNED and delivery deadline reached without a valid submission         | Buyer receives P + T; provider receives D − T         |
+| Verifier timeout         | SUBMITTED and verification grace period reached without a verdict         | Buyer receives P; provider receives D                 |
 
 **No quality-based bond slashing in MVP.** Invalid output loses payment; only objectively observable non-delivery triggers the pre-agreed bond penalty. This limits discretionary verifier power while keeping a meaningful performance commitment.
 
@@ -197,14 +199,14 @@ The agent tool boundary supports inspecting a task, proposing mappings, requesti
 
 Dates follow the client's Asia/Calcutta timezone. Capacity assumptions are provisional until team size is known.
 
-| Date | Deliverable | Exit evidence |
-| --- | --- | --- |
+| Date   | Deliverable                                                       | Exit evidence                                                            |
+| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Nov 25 | Dependency smoke tests, acceptance-rule schema, verifier fixtures | Real wallet/testnet transfer, model call, matching valid/invalid reports |
-| Nov 26 | Escrow state machine and signature pipeline | Contract tests and conservation checks pass |
-| Nov 27 | Agents, persistence, evidence storage, event reconciliation | One complete real-model testnet job |
-| Nov 28 | Full interface and limited mainnet pilot | Verified source and correct live payout/refund |
-| Nov 29 | External testing and focused fixes | Actual usage records and user feedback |
-| Nov 30 | Demo, submission materials, release freeze | Live URL, repository, contract address, demo, limitations |
+| Nov 26 | Escrow state machine and signature pipeline                       | Contract tests and conservation checks pass                              |
+| Nov 27 | Agents, persistence, evidence storage, event reconciliation       | One complete real-model testnet job                                      |
+| Nov 28 | Full interface and limited mainnet pilot                          | Verified source and correct live payout/refund                           |
+| Nov 29 | External testing and focused fixes                                | Actual usage records and user feedback                                   |
+| Nov 30 | Demo, submission materials, release freeze                        | Live URL, repository, contract address, demo, limitations                |
 
 If time slips, remove quote ranking, provider history, SDK work, and extra task templates first. Preserve the complete funded-job flow, evidence, withdrawals, and recovery paths.
 
@@ -220,20 +222,22 @@ A three-minute demonstration follows one understandable business task:
 
 Deliver a public demo URL, required-access instructions, repository, mainnet address, verified source, architecture/trust explanation, test summary, and honest usage metrics. Mainnet deployment does not imply security audit completion.
 
-## 15. Dependencies and open decisions
+## 15. Initial resource audit and open decisions
 
-| Dependency | Current status | Required next check |
-| --- | --- | --- |
-| Local environment | Node 24.13, npm, pnpm, Git found; empty starting workspace | Scaffold and pin supported package versions |
-| QIE networks/wallet | Official integration documentation reviewed | RPC chain ID, wallet connection, faucet and transaction smoke tests |
-| QUSDC | Official address documented | Transfer semantics, acquisition route, decimals and test funding |
-| Agent runtime | eve public docs reviewed | Local tool execution, model access, persistence and hosting compatibility |
-| Verifier | Design proposed | Independent recomputation and golden fixtures |
-| Model account | Availability unknown | Confirm access and run a bounded-cost task |
-| Hosting/database/storage | Providers not selected | Confirm accounts, costs, private-file access and worker recovery |
-| Team capacity | Unknown | Assign owners for contracts, agents/verifier, and web/integration |
-| GitHub remote | Not created at document authoring time | Confirm authenticated account and create remote |
-| Organizer policy | Public rules reviewed; some FAQ answers unavailable in retrieved page | Confirm standard-library/AI-assistance policy and any additional submission requirements |
+The table below preserves the initial planning audit. See README.md for current local implementation and verification status.
+
+| Dependency               | Current status                                                        | Required next check                                                                      |
+| ------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Local environment        | Node 24.13, npm, pnpm, Git found; empty starting workspace            | Scaffold and pin supported package versions                                              |
+| QIE networks/wallet      | Official integration documentation reviewed                           | RPC chain ID, wallet connection, faucet and transaction smoke tests                      |
+| QUSDC                    | Official address documented                                           | Transfer semantics, acquisition route, decimals and test funding                         |
+| Agent runtime            | eve public docs reviewed                                              | Local tool execution, model access, persistence and hosting compatibility                |
+| Verifier                 | Design proposed                                                       | Independent recomputation and golden fixtures                                            |
+| Model account            | Availability unknown                                                  | Confirm access and run a bounded-cost task                                               |
+| Hosting/database/storage | Providers not selected                                                | Confirm accounts, costs, private-file access and worker recovery                         |
+| Team capacity            | Unknown                                                               | Assign owners for contracts, agents/verifier, and web/integration                        |
+| GitHub remote            | Not created at document authoring time                                | Confirm authenticated account and create remote                                          |
+| Organizer policy         | Public rules reviewed; some FAQ answers unavailable in retrieved page | Confirm standard-library/AI-assistance policy and any additional submission requirements |
 
 No mainnet transactions, operational API checks, pilot users, or deployment have been completed merely by writing this PRD.
 

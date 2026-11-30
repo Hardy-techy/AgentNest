@@ -1,0 +1,624 @@
+.masthead {
+  --text: #f8f5ff;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--text);
+  background: #0c101e;
+  color-scheme: dark;
+}
+
+.heroArt {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0c101e 0%, #0c101e9c 37%, #0c101e00 69%),
+    linear-gradient(0deg, #0c101e 0%, #0c101e00 32%),
+    url("/brand/agentnest-orbit.webp") center 52% / cover no-repeat;
+}
+
+.header > a:last-child {
+  color: #f8f5ff;
+  border-color: #e6dcff72;
+}
+
+.header > a:last-child:hover {
+  color: #171027;
+  background: #ede2fd;
+}
+
+.masthead :is(a, button):focus-visible,
+.closing a:focus-visible {
+  outline-color: #d3bcff;
+}
+
+.hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(590px, calc(100svh - 78px));
+}
+
+.heroCopy {
+  align-self: center;
+  padding-block: 56px;
+}
+
+.hero h1 {
+  color: inherit;
+  margin: 0;
+  font-size: clamp(4.15rem, 9.2vw, 9.5rem);
+  font-weight: 560;
+  line-height: 0.87;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 span {
+  color: #b993ff;
+}
+
+.hero p,
+.labCopy > p,
+.invitation p {
+  max-width: 38ch;
+  margin: 24px 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  line-height: 1.5;
+}
+
+.hero p {
+  color: #ded6ed;
+}
+
+.primary {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 22px;
+  border-radius: 6px;
+  padding: 11px 15px;
+  margin-top: 24px;
+  background: #dbc7ff;
+  color: #211236;
+  font-weight: 650;
+}
+
+.primary:hover {
+  background: #f2e9ff;
+}
+
+.primary svg,
+.inlineLink svg {
+  transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primary:hover svg,
+.inlineLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.heroFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 20px;
+  color: #e0d9ec;
+  font-size: 0.88rem;
+}
+
+.heroFoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: inherit;
+}
+
+.heroFoot a span {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #e6dcff74;
+  border-radius: 50%;
+}
+
+.heroFoot a:hover span {
+  color: #211236;
+  background: #dbc7ff;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+    .masthead {
+      view-timeline-name: --agentnest-hero;
+    }
+
+    .heroArt {
+      animation: artworkDeparture linear both;
+      animation-timeline: --agentnest-hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes artworkDeparture {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(16%) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 {
+    animation: headlineArrival 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes headlineArrival {
+  from {
+    transform: translateY(18px);
+    clip-path: inset(5% 0 9% 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(-5% 0 -8% 0);
+  }
+}
+
+.journey {
+  background: #121225;
+  color: #faf5ff;
+  padding-bottom: clamp(30px, 5vw, 70px);
+}
+
+.journeyIntro {
+  padding-block: clamp(65px, 10vw, 150px);
+  background: #e2d2f8;
+  color: #231737;
+}
+
+.journeyIntro > div,
+.labCopy {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.42fr);
+  align-items: end;
+  gap: 24px 50px;
+}
+
+.journey h2,
+.labCopy h2,
+.invitation h2,
+.closing h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(3.3rem, 8.15vw, 8rem);
+  font-weight: 550;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.journeyIntro p,
+.chapter p {
+  margin: 0;
+  max-width: 37ch;
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  line-height: 1.5;
+}
+
+.journeyIntro p {
+  color: #574768;
+}
+
+.journeyLayout {
+  display: grid;
+  align-items: start;
+}
+
+.journey[data-enhanced="true"] .journeyLayout {
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr);
+  gap: clamp(22px, 5vw, 80px);
+}
+
+.journeyScreen {
+  position: sticky;
+  top: max(32px, calc((100svh - 500px) / 2));
+  isolation: isolate;
+  align-self: start;
+  display: none;
+  min-height: min(500px, calc(100svh - 64px));
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 18px;
+  padding: clamp(18px, 2.4vw, 36px);
+  border-radius: 26px;
+  background: #25203a;
+  color: #fcf7ff;
+}
+
+.journey[data-enhanced="true"] .journeyScreen {
+  display: grid;
+  margin-top: 62px;
+}
+
+.screenTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #e5d9f5;
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.screenReadout {
+  display: grid;
+  align-self: center;
+  padding: clamp(16px, 2.8vw, 38px);
+  border-radius: 16px;
+  background: #eee4fb;
+  color: #251837;
+  animation: caseUpdate 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.screenReadout > svg {
+  margin-bottom: 13px;
+  color: #5d3593;
+}
+
+.screenReadout > span,
+.screenReadout p {
+  color: #59466d;
+  font-size: 0.94rem;
+}
+
+.screenReadout strong {
+  margin-top: 4px;
+  font-size: clamp(2rem, 4.3vw, 4.25rem);
+  font-weight: 570;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.screenReadout p {
+  margin: 7px 0 0;
+}
+
+@keyframes caseUpdate {
+  from {
+    opacity: 0.68;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screenTrack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screenTrack li {
+  padding: 5px clamp(5px, 0.8vw, 11px);
+  border-radius: 30px;
+  color: #ded2ef;
+  font-size: 0.81rem;
+}
+
+.screenTrack li[data-current="true"] {
+  background: #d3bcff;
+  color: #201632;
+}
+
+.chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(29px, 5vw, 65px);
+}
+
+.journey[data-enhanced="true"] .chapter {
+  min-height: clamp(360px, 64svh, 600px);
+}
+
+.chapterIndex {
+  color: #d3bcff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter h3 {
+  margin: 12px 0 14px;
+  color: inherit;
+  font-size: clamp(2.15rem, 4.2vw, 4.3rem);
+  font-weight: 550;
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+}
+
+.chapter p {
+  color: #e1d5ed;
+}
+
+.chapterFact {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 19px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #25203b;
+  color: #dfccff;
+  font-size: 0.87rem;
+}
+
+.chapterFact strong {
+  color: #faf5ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.exceptions {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exceptions li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #25203b;
+  color: #ebe1f6;
+  font-size: 0.86rem;
+}
+
+.exceptions li span:first-child {
+  font-weight: 650;
+}
+
+.screenReadout .exceptions li {
+  background: #e0d1f1;
+  color: #302043;
+}
+
+.lab {
+  padding-block: clamp(65px, 10vw, 150px);
+  background: #f8f6f1;
+  color: #18243a;
+}
+
+.labGrid {
+  display: grid;
+  gap: clamp(30px, 6vw, 80px);
+}
+
+.labCopy h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+}
+
+.labCopy > p {
+  color: var(--muted-ink);
+}
+
+.invitation {
+  padding-block: clamp(62px, 11vw, 151px);
+  background: #e2d2f8;
+  color: #241537;
+}
+
+.invitationGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  gap: clamp(28px, 6vw, 90px);
+  align-items: center;
+}
+
+.invitation h2 {
+  font-size: clamp(2.9rem, 6.3vw, 6.55rem);
+}
+
+.invitation p {
+  color: #554568;
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 13px;
+  color: #4c2284;
+  font-weight: 650;
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.publishPath {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publishPath li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+  padding: 13px 22px 13px 12px;
+  border-radius: 50px;
+  background: #f2e9ff;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+}
+
+.publishPath li:nth-child(2) {
+  margin-inline-start: 12%;
+  background: #5d3891;
+  color: #fff;
+}
+
+.publishPath li:nth-child(3) {
+  margin-inline-start: 24%;
+  background: #251738;
+  color: #f9eeff;
+}
+
+.publishPath li span {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7c0fa;
+  color: #381d67;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.closing {
+  display: grid;
+  min-height: min(68svh, 660px);
+  align-items: center;
+  padding-block: clamp(74px, 11vw, 149px);
+  background: #131326;
+  color: #faf5ff;
+}
+
+.closingGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 75px);
+}
+
+.closing h2 {
+  font-size: clamp(3.35rem, 7.3vw, 7.9rem);
+}
+
+.closingLaunch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: clamp(130px, 17vw, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dac5ff;
+  color: #24163a;
+  font-weight: 650;
+  transition: background-color 240ms ease;
+}
+
+.closingLaunch svg {
+  width: clamp(36px, 5.2vw, 75px);
+  height: auto;
+  stroke-width: 1.2;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.closingLaunch:hover {
+  background: #f5eafa;
+}
+
+.closingLaunch:hover svg {
+  transform: translate(4px, -4px);
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+    .publishPath li {
+      animation: serviceArrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 115%;
+    }
+  }
+}
+
+@keyframes serviceArrival {
+  from {
+    transform: translateX(27px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .header nav {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 800px) {
+  .heroArt {
+    background:
+      linear-gradient(0deg, #0c101e 2%, #0c101edf 25%, #0c101e13 79%),
+      url("/brand/agentnest-orbit.webp") 74% 30% / cover no-repeat;
+  }
+
+  .hero {
+    min-height: min(700px, calc(100svh - 100px));
+  }
+
+  .heroCopy {
+    align-self: end;
+    padding-block: clamp(135px, 33vw, 260px) 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.7rem, 12vw, 6.2rem);
+  }
+
+  .journeyIntro > div,
+  .labCopy,
+  .invitationGrid,
+  .closingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .publishPath li:nth-child(3) {
+    margin-inline-start: 20%;
+  }
+}
+
+@media (max-width: 580px) {
+  .header nav a:nth-child(2) {
+    display: none;
+  }
+
+  .hero p {
+    margin-top: 17px;
+  }
+
+  .primary {
+    margin-top: 18px;
+  }
+}

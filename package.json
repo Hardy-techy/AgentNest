@@ -1,0 +1,77 @@
+{
+  "name": "agentcourt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "predev": "node scripts/sync-docs.mjs",
+    "predev:web": "node scripts/sync-docs.mjs",
+    "prebuild": "node scripts/sync-docs.mjs",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "chain": "hardhat node --hostname 127.0.0.1",
+    "agent": "eve dev",
+    "test:contracts": "tsx --test tests/escrow.test.ts",
+    "worker:qie": "node --env-file-if-exists=.env --import tsx scripts/qie-worker.ts",
+    "worker:operator": "node --env-file-if-exists=.env --import tsx scripts/agentnest-worker.ts",
+    "format": "prettier --write src agent tests scripts *.json *.ts *.md docs/*.md",
+    "format:check": "prettier --check src agent tests scripts *.json *.ts *.md docs/*.md"
+  },
+  "dependencies": {
+    "@fontsource-variable/rethink-sans": "5.3.0",
+    "@openzeppelin/contracts": "5.4.0",
+    "@rainbow-me/rainbowkit": "2.2.11",
+    "@scure/base": "1.2.6",
+    "@supabase/supabase-js": "2.119.2",
+    "@tanstack/react-query": "5.108.4",
+    "@x402/core": "2.29.0",
+    "@x402/evm": "2.29.0",
+    "@x402/svm": "2.29.0",
+    "ai": "7.0.181",
+    "class-variance-authority": "0.7.1",
+    "cn": "^0.5.2",
+    "csv-parse": "7.0.3",
+    "ethers": "6.17.0",
+    "eve": "1.4.0",
+    "exceljs": "4.4.0",
+    "lucide-react": "0.468.0",
+    "next": "16.4.6",
+    "radix-ui": "1.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "viem": "2.58.8",
+    "wagmi": "2.19.5",
+    "yauzl": "3.2.0",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "cuer@0.0.3": {
+      "qr": "0.5.5"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "@types/yauzl": "2.10.3",
+    "esbuild": "0.28.2",
+    "hardhat": "3.22.0",
+    "prettier": "3.10.1",
+    "shadcn": "4.23.1",
+    "solc": "0.8.30",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
