@@ -1,8 +1,7 @@
 # Separate database deployment, tests, and developer tooling
-/supabase/*
-!/supabase/functions/
-/supabase/functions/*
-!/supabase/functions/_shared/
+/supabase/*.sql
+/supabase/functions/publish-service/
+/supabase/functions/rate-order/
 /tests/
 /docs/
 /agent/
