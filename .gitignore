@@ -33,6 +33,10 @@ coverage/
 /cache/
 
 # Local tooling and recoverable cleanup
+/AGENTS.md
+/DESIGN.md
+/PRD.md
+/PRODUCT.md
 /docs/qie-risk-analyst.md
 /docs/VERIFICATION.md
 /docs/workspace-brief.md
